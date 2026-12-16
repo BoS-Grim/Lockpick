@@ -1,0 +1,19 @@
+{
+  "id": "lockpick",
+  "name": "Lockpick",
+  "author": "@BoS-Grim",
+  "version": "1.0.0",
+  "description": "Find the sweet spot with your bobby pin and turn the lock before the pin snaps. Locks get harder from Novice to Master.",
+  "icon": "storage/LOCKPICK.png",
+  "previews": [],
+  "tags": "game",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/lockpick.js",
+      "url": "storage/APP.ts"
+    }
+  ],
+  "storageOptional": []
+}
