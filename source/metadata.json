@@ -2,7 +2,7 @@
   "id": "lockpick",
   "name": "Lockpick",
   "author": "@BoS-Grim",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find the sweet spot with your bobby pin and turn the lock before the pin snaps. Locks get harder from Novice to Master.",
   "icon": "storage/LOCKPICK.png",
   "previews": [],

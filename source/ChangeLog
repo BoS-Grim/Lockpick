@@ -1,2 +1,9 @@
 1.0.0
 - First release.
+
+1.0.1
+- Pressing the left wheel during a lock now asks first (KEEP PLAYING or
+  GIVE UP) where it used to end the run at once.
+- The bobby pin now sits in the round part of the keyhole and stays there as
+  the lock turns. Before, it stayed at the middle of the lock and looked off
+  centre once the lock was turned.
