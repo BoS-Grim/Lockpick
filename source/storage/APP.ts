@@ -56,6 +56,9 @@
     fxText = '',
     fxNext = false,
     lastKnob = 0,
+    ask = false,
+    askSel = 0,
+    askAt = 0,
     flipInterval: number | undefined,
     fxTimeout: number | undefined,
     exitTimeout: number | undefined;
@@ -102,6 +105,7 @@
     pin = 90;
     turn = 0;
     hp = HP[tier];
+    ask = false;
   }
 
   function newRun(): void {
@@ -183,22 +187,20 @@
     G.setColor(1).fillPoly(P);
     G.setColor(3).drawPoly(P, true);
 
-    // Bobby pin: 0 deg points left, 90 up, 180 right
+    // Bobby pin: 0 deg points left, 90 up, 180 right. Its inner end sits in
+    // the round part of the keyhole and follows it as the lock turns.
     const pa = pin * D2R;
     const bx = -Math.cos(pa);
     const by = -Math.sin(pa);
     const j = shake ? (shake > 0 ? 2 : -2) : 0;
-    const ex = CX + bx * 132 + j;
-    const ey = CY + by * 132;
-    G.setColor(3).drawLine(CX + bx * 6, CY + by * 6, ex, ey);
-    G.drawLine(CX + bx * 6 - by, CY + by * 6 + bx, ex - by, ey + bx);
+    const hx = CX + ux * 14;
+    const hy = CY + uy * 14;
+    const ex = hx + bx * 124 + j;
+    const ey = hy + by * 124;
+    G.setColor(3).drawLine(hx, hy, ex, ey);
+    G.drawLine(hx - by, hy + bx, ex - by, ey + bx);
     // Bent tip at the inner end
-    G.drawLine(
-      CX + bx * 6,
-      CY + by * 6,
-      CX + bx * 6 + by * 7,
-      CY + by * 6 - bx * 7,
-    );
+    G.drawLine(hx, hy, hx + by * 7, hy - bx * 7);
   }
 
   function drawPlay(): void {
@@ -210,6 +212,18 @@
       G.setColor(0).fillRect(96, CY - 24, 304, CY + 24);
       G.setColor(3).drawRect(96, CY - 24, 304, CY + 24);
       G.setFontMonofonto28().setFontAlign(0, 0).drawString(fxText, CX, CY);
+    } else if (ask) {
+      // Give up? The choice is lit; either wheel moves it, a press picks it.
+      G.setColor(0).fillRect(70, 112, 330, 224);
+      G.setColor(3).drawRect(70, 112, 330, 224);
+      G.setFontMonofonto18().setFontAlign(0, 0);
+      G.drawString('GIVE UP THE RUN?', CX, 132);
+      for (let i = 0; i < 2; i++) {
+        const y = 164 + i * 32;
+        if (i === askSel) G.setColor(3).fillRect(90, y - 13, 310, y + 13);
+        G.setColor(i === askSel ? 0 : 3);
+        G.drawString(i ? 'GIVE UP' : 'KEEP PLAYING', CX, y);
+      }
     }
     G.flip();
   }
@@ -391,10 +405,25 @@
         draw();
       }
     } else if (screen === PLAY) {
-      if (dir) turnLock(dir);
+      if (ask) {
+        // The wheel is often still moving as the press lands: wait a moment.
+        if (t - askAt < 0.35) return;
+        if (dir) {
+          Pip.knob1Click(dir);
+          askSel = askSel ? 0 : 1;
+        } else {
+          ask = false;
+          if (askSel) {
+            screen = TITLE;
+            menu = 0;
+          }
+        }
+        draw();
+      } else if (dir) turnLock(dir);
       else {
-        screen = TITLE;
-        menu = 0;
+        ask = true;
+        askSel = 0;
+        askAt = t;
         draw();
       }
     } else if (screen === OVER && !dir) {
@@ -412,7 +441,14 @@
       Pip.knob2Click(dir);
       menu = menu ? 0 : 1;
       draw();
-    } else if (screen === PLAY) movePin(dir);
+    } else if (screen === PLAY) {
+      if (!ask) movePin(dir);
+      else if (getTime() - askAt >= 0.35) {
+        Pip.knob2Click(dir);
+        askSel = askSel ? 0 : 1;
+        draw();
+      }
+    }
   }
 
   function onTorch(): void {
