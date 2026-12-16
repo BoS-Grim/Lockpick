@@ -8,7 +8,7 @@ can open before your last pin snaps.
 > different program from the Lockpick holotape by Radiomaru7, which is for the
 > Pip-Boy 3000.
 
-![Lockpick on the Pip-Boy: title screen and a lock half turned](screenshot.png)
+![Lockpick on the Pip-Boy: title screen and a lock nearly open](screenshot.png)
 
 ## How to play
 
@@ -43,13 +43,15 @@ TURN`.
 | Top-right knob (rotate) | Move the bobby pin (title: choose menu item) |
 | Top-left knob (up)      | Turn the lock                                |
 | Top-left knob (down)    | Ease the lock back                           |
-| Top-left knob (press)   | Title: select. In a lock: give up the run    |
+| Top-left knob (press)   | Title: select. In a lock: ask to give up     |
 | Top-right torch button  | Cycle screen brightness                      |
 | Title menu `EXIT`       | Return to INV > APPS                         |
 | Power button            | Sleep (the game closes itself)               |
 
-Pressing the top-left knob during a lock ends the run at once and goes back to
-the title, without asking.
+Pressing the top-left knob during a lock asks first: `KEEP PLAYING` (lit to
+begin with) or `GIVE UP`. Turn either knob to move between the two and press
+the top-left knob to choose. `GIVE UP` ends the run and goes back to the
+title.
 
 ## Install
 
@@ -75,22 +77,28 @@ On a Pip-Boy 3000 Mk V with firmware 1.35:
 
 - The file on the device was checked against the one in this repository.
 - Opened from INV > APPS with 26 apps installed: about 4,000 memory blocks
-  were free at the list and about 3,490 while playing, with no errors.
-- A lock was turned and opened, the run was given up, and `EXIT` went back to
-  the apps list. Memory came back and the saved best was untouched.
+  were free at the list and about 3,450 while playing, with no errors.
+- A lock was turned and opened (1.0.0). In 1.0.1 the give-up question was
+  opened twice: `KEEP PLAYING` went back to the same lock, `GIVE UP` went to
+  the title, and `EXIT` went back to the apps list. Memory came back and the
+  saved best was untouched.
+- The lock was turned to its last step with the pin straight up and at an
+  angle: the pin's inner end sat in the round part of the keyhole each time.
 - The wheel turns in that test were sent to the Pip-Boy over USB, not made by
   hand.
 
-In a simulator: every level, the pin bonus, strain and snapping, game over,
-saving the best, exit, and closing by sleep, the power button or the mode dial
-at six different moments. Each time no timers or wheel listeners were left
+In a simulator: every level, the pin bonus, strain and snapping, the give-up
+question, game over, saving the best, exit, and closing by sleep, the power button or the mode dial
+at seven different moments. Each time no timers or wheel listeners were left
 behind. It also took 60,000 random inputs without an error.
 
 Not tested: firmware other than 1.35.
 
 ## Patch notes
 
-Current version: **1.0.0**. Every version's changes are in
+Current version: **1.0.1**. Pressing the knob during a lock now asks before
+giving up the run, and the bobby pin stays in the keyhole as the lock turns.
+Every version's changes are in
 [PATCH_NOTES.md](PATCH_NOTES.md).
 
 ## Source
@@ -99,7 +107,7 @@ Current version: **1.0.0**. Every version's changes are in
 repository,
 [CodyTolene/pip-boy-3000-mk-v-apps](https://github.com/CodyTolene/pip-boy-3000-mk-v-apps).
 `sdcard/USER/lockpick.js` is the file that repository's build makes from it
-(4,996 bytes).
+(5,486 bytes).
 
 The game uses only the Pip-Boy's built-in sounds and fonts. It has no sound or
 picture files of its own.
