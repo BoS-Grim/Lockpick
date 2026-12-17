@@ -84,8 +84,11 @@ On a Pip-Boy 3000 Mk V with firmware 1.35:
   saved best was untouched.
 - The lock was turned to its last step with the pin straight up and at an
   angle: the pin's inner end sat in the round part of the keyhole each time.
-- The wheel turns in that test were sent to the Pip-Boy over USB, not made by
-  hand.
+- 1.0.2: `EXIT` from the title put up `RETURNING TO APPS`, then the Pip-Boy
+  was on INV > APPS with the list drawn, no errors, memory back and the saved
+  best untouched.
+- The wheel turns in these tests were sent to the Pip-Boy over USB, not made
+  by hand.
 
 In a simulator: every level, the pin bonus, strain and snapping, the give-up
 question, game over, saving the best, exit, and closing by sleep, the power button or the mode dial
@@ -96,8 +99,10 @@ Not tested: firmware other than 1.35.
 
 ## Patch notes
 
-Current version: **1.0.1**. Pressing the knob during a lock now asks before
-giving up the run, and the bobby pin stays in the keyhole as the lock turns.
+Current version: **1.0.2**. `EXIT` shows `RETURNING TO APPS` in place of a
+black screen and lands on the apps list. Since 1.0.1 pressing the knob during
+a lock asks before giving up the run, and the bobby pin stays in the keyhole
+as the lock turns.
 Every version's changes are in
 [PATCH_NOTES.md](PATCH_NOTES.md).
 

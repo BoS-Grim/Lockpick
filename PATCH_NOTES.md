@@ -3,6 +3,14 @@
 Newest first. To update, copy the two files in [`sdcard/`](sdcard) over the
 old ones on the Pip-Boy's SD card. Your saved best is kept.
 
+## 1.0.2 (16 December 2026)
+
+- `EXIT` no longer leaves the screen black for about half a second while the
+  Pip-Boy rebuilds its apps list: `RETURNING TO APPS` stays up until the list
+  is drawn.
+- `EXIT` now lands on INV > APPS. Before, the Pip-Boy opened the first INV
+  page a moment after the list was drawn.
+
 ## 1.0.1 (16 December 2026)
 
 - Pressing the top-left knob during a lock now asks first, `KEEP PLAYING` or
