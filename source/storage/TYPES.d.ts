@@ -16,3 +16,8 @@ interface LockpickPipMode {
   /** The current mode; exit() clears it when INV > APPS cannot be opened. */
   mode: number | null;
 }
+
+/** Pip.hideFooter: the firmware does not send its status bar to the screen while this is set. */
+interface LockpickPipFooter {
+  hideFooter?: boolean;
+}

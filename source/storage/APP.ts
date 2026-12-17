@@ -374,6 +374,7 @@
     if (G) Pip.audioStop();
     G = undefined;
     P = undefined;
+    delete (Pip as LockpickPipFooter).hideFooter;
     if (!keep) g.clear();
   }
 
@@ -491,6 +492,11 @@
   Pip.remove = unhook;
   loadBest();
   g.clear();
+  // Keep the firmware's status bar off the screen while the game runs. The
+  // firmware redraws it whenever USB power comes or goes (and for alarms),
+  // even over a running app; the game's next frame then covers all but the
+  // bar's lowest four rows, which stay at the very bottom of the screen.
+  (Pip as LockpickPipFooter).hideFooter = true;
   draw();
   Pip.on('knob1', onKnob1);
   Pip.on('knob2', onKnob2);
