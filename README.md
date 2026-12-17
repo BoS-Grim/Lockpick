@@ -87,6 +87,9 @@ On a Pip-Boy 3000 Mk V with firmware 1.35:
 - 1.0.2: `EXIT` from the title put up `RETURNING TO APPS`, then the Pip-Boy
   was on INV > APPS with the list drawn, no errors, memory back and the saved
   best untouched.
+- 1.0.3: while the game ran, the Pip-Boy's status bar switch was set, and
+  it was cleared again after `EXIT`. Three launches and exits in a row left
+  the apps list with the same free memory.
 - The wheel turns in these tests were sent to the Pip-Boy over USB, not made
   by hand.
 
@@ -99,7 +102,8 @@ Not tested: firmware other than 1.35.
 
 ## Patch notes
 
-Current version: **1.0.2**. `EXIT` shows `RETURNING TO APPS` in place of a
+Current version: **1.0.3**. The Pip-Boy's status bar no longer shows through at
+the bottom of the screen when USB power comes or goes. Since 1.0.2 `EXIT` shows `RETURNING TO APPS` in place of a
 black screen and lands on the apps list. Since 1.0.1 pressing the knob during
 a lock asks before giving up the run, and the bobby pin stays in the keyhole
 as the lock turns.

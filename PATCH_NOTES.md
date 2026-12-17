@@ -3,6 +3,13 @@
 Newest first. To update, copy the two files in [`sdcard/`](sdcard) over the
 old ones on the Pip-Boy's SD card. Your saved best is kept.
 
+## 1.0.3 (16 December 2026)
+
+- Fix: a thin bar with two gaps could appear at the very bottom of the screen
+  during a game. It was the lowest rows of the Pip-Boy's own status bar, which
+  the Pip-Boy redraws whenever USB power is connected or removed, even while
+  an app is running. The game now keeps it hidden while it runs.
+
 ## 1.0.2 (16 December 2026)
 
 - `EXIT` no longer leaves the screen black for about half a second while the
