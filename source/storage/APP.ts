@@ -61,7 +61,9 @@
     askAt = 0,
     flipInterval: number | undefined,
     fxTimeout: number | undefined,
-    exitTimeout: number | undefined;
+    exitTimeout: number | undefined,
+    // Set by exit(): unhook() then leaves the screen as it is.
+    keep = false;
 
   // Reused point buffer for polygons (no allocation while drawing).
   let P: Int16Array | undefined = new Int16Array(8);
@@ -372,17 +374,47 @@
     if (G) Pip.audioStop();
     G = undefined;
     P = undefined;
-    g.clear();
+    if (!keep) g.clear();
   }
 
   // Back to INV > APPS.
+  // - The screen is not left black while the apps list is rebuilt (about half
+  //   a second with 26 apps): a one-line frame goes up first and unhook() is
+  //   told to leave the screen alone. The list is drawn over the line.
+  // - showMainMenu() alone leaves the mode unset, and the menu's next tick
+  //   then opens the first INV page and throws away the list submenuApps()
+  //   has just built. Setting the mode and the page first, as the Caravan
+  //   port does, makes the menu stay on APPS. If the page table is not as
+  //   expected the mode is cleared and the menu opens as it always did.
   function exit(): void {
     exitTimeout = undefined;
+    if (G) {
+      G.clear();
+      G.setFontMonofonto23()
+        .setFontAlign(0, 0)
+        .setColor(3)
+        .drawString('RETURNING TO APPS', 200, 150);
+      G.flip();
+      keep = true;
+    }
     if (Pip.remove) Pip.remove();
     delete Pip.remove;
     if (typeof submenuApps === 'function') {
       showMainMenu();
-      submenuApps();
+      try {
+        const at = Object.keys(
+          (MODEINFO[2] as LockpickModeInfo).submenu,
+        ).indexOf('APPS');
+        if (at >= 0) {
+          Pip.mode = 2;
+          sm0 = at;
+          drawHeader(2);
+          drawFooter();
+          submenuApps();
+        }
+      } catch (e) {
+        (Pip as LockpickPipMode).mode = null;
+      }
     } else E.reboot();
   }
 
