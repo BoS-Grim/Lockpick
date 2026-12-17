@@ -7,3 +7,9 @@
 - The bobby pin now sits in the round part of the keyhole and stays there as
   the lock turns. Before, it stayed at the middle of the lock and looked off
   centre once the lock was turned.
+
+1.0.2
+- EXIT no longer leaves the screen black for half a second: "RETURNING TO
+  APPS" stays up until the apps list is drawn.
+- EXIT now lands on INV > APPS. Before, the firmware opened the first INV
+  page a moment after the list was drawn.
