@@ -13,3 +13,9 @@
   APPS" stays up until the apps list is drawn.
 - EXIT now lands on INV > APPS. Before, the firmware opened the first INV
   page a moment after the list was drawn.
+
+1.0.3
+- The Pip-Boy's status bar no longer shows through at the very bottom of the
+  screen. The firmware redraws it whenever USB power comes or goes, even over
+  a running game, and its lowest four rows stayed on screen (a bar with two
+  gaps). The game now keeps it hidden while it runs.
