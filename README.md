@@ -71,6 +71,18 @@ The game makes one file of its own, `USER/LOCKPICK/BEST.TXT`, which holds your
 best run. Delete it to reset the best. Nothing else on the Pip-Boy is changed,
 and nothing is written to its internal flash.
 
+## Memory and other apps
+
+Lockpick needs only about 550 blocks of memory while it runs, so it starts
+even with other apps loaded. Apps that keep running in the background after
+you exit them, for example the light effects of HAMCo LED (about 1,300
+blocks) or the hum of CRT Theme Editor (about 800), keep their memory until
+the Pip-Boy is switched fully off, and when free memory runs very low the
+Pip-Boy's own menus can stop working (the top and bottom bars go missing and
+turning the dial does nothing). If that happens, switch the Pip-Boy fully off
+(the power-off animation plays) and on again; sleep keeps everything in
+memory, so it does not help.
+
 ## Tested
 
 On a Pip-Boy 3000 Mk V with firmware 2.04 (Espruino 2v29.402):
