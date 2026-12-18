@@ -73,7 +73,7 @@ and nothing is written to its internal flash.
 
 ## Tested
 
-On a Pip-Boy 3000 Mk V with firmware 1.35:
+On a Pip-Boy 3000 Mk V with firmware 2.04 (Espruino 2v29.402):
 
 - The file on the device was checked against the one in this repository.
 - Opened from INV > APPS with 26 apps installed: about 4,000 memory blocks
@@ -98,7 +98,7 @@ question, game over, saving the best, exit, and closing by sleep, the power butt
 at seven different moments. Each time no timers or wheel listeners were left
 behind. It also took 60,000 random inputs without an error.
 
-Not tested: firmware other than 1.35.
+Not tested: firmware other than 2.04.
 
 ## Patch notes
 
